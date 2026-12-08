@@ -98,22 +98,21 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- HEADER Y NAVEGACIÓN (CON ENLACES OFICIALES LOVABLE)                       -->
+    <!-- HEADER Y NAVEGACIÓN (ENLAZADO A page2.html)                              -->
     <!-- ========================================================================= -->
     <header class="border-b border-jove-border bg-jove-bg sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
             <!-- Logo Principal -->
-            <a href="#" class="flex flex-col">
-                <!-- LOGO JOVE: Reemplazar el bloque de abajo por <img src="URL_LOGO.png" alt="JOVE Logo" class="h-8"> -->
+            <a href="index.html" class="flex flex-col">
                 <h1 class="font-serif-title text-3xl font-normal tracking-widest text-stone-900 leading-none">JOVE</h1>
                 <span class="text-[9px] tracking-[0.25em] text-stone-500 uppercase mt-1 font-light">Skin Care & Self Love</span>
             </a>
 
-            <!-- Menú de Navegación (Redirecciona a URLs requeridas) -->
+            <!-- Menú de Navegación -->
             <nav class="hidden lg:flex items-center space-x-8 text-xs tracking-wider text-stone-800">
                 <a href="https://screenshot-to-site-831.lovable.app/black-friday" target="_blank" class="hover:text-jove-accent transition-colors">Black Friday</a>
-                <a href="https://screenshot-to-site-831.lovable.app/catalogo" target="_blank" class="hover:text-jove-accent transition-colors font-medium">Todos los productos</a>
+                <a href="page2.html" class="hover:text-jove-accent transition-colors font-medium">Todos los productos</a>
                 <a href="https://screenshot-to-site-831.lovable.app/kits" target="_blank" class="hover:text-jove-accent transition-colors">Kits & rutinas</a>
                 <a href="https://screenshot-to-site-831.lovable.app/novedades" target="_blank" class="hover:text-jove-accent transition-colors">Novedades</a>
                 <a href="https://screenshot-to-site-831.lovable.app/tutorial" target="_blank" class="hover:text-jove-accent transition-colors">Tutorial</a>
@@ -122,7 +121,7 @@
 
             <!-- Acciones e Iconos Header -->
             <div class="flex items-center space-x-5 text-stone-700 text-base">
-                <a href="https://screenshot-to-site-831.lovable.app/catalogo" target="_blank" class="hover:text-jove-accent transition-colors" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="page2.html" class="hover:text-jove-accent transition-colors" title="Buscar / Catálogo"><i class="fa-solid fa-magnifying-glass"></i></a>
                 <a href="https://screenshot-to-site-831.lovable.app/favoritos" target="_blank" class="hover:text-jove-accent transition-colors" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
                 
                 <!-- Centro de Notificaciones Dropdown -->
@@ -293,9 +292,7 @@
                 <!-- Tarjeta de Producto Seleccionado -->
                 <div class="flex items-center space-x-4 border-b border-jove-border pb-6">
                     
-                    <!-- INSERTAR IMAGEN DE PRODUCTO AQUÍ -->
                     <div class="w-20 h-24 bg-stone-200 rounded-sm overflow-hidden flex-shrink-0 relative border border-jove-border">
-                        <!-- Reemplazar el contenedor de abajo por: <img src="URL_IMAGEN.jpg" alt="Protector Solar" class="w-full h-full object-cover"> -->
                         <div class="w-full h-full bg-[#F5EBE6] flex flex-col items-center justify-center text-center p-2">
                             <i class="fa-solid fa-bottle-droplet text-jove-accent text-xl mb-1"></i>
                             <span class="text-[8px] text-stone-500 uppercase font-mono">SPF 50</span>
@@ -362,7 +359,7 @@
             <div>
                 <h6 class="font-semibold text-stone-800 uppercase tracking-wider mb-3 text-[11px]">Explora JOVE</h6>
                 <ul class="space-y-2 text-stone-500">
-                    <li><a href="https://screenshot-to-site-831.lovable.app/catalogo" target="_blank" class="hover:underline">Todos los productos</a></li>
+                    <li><a href="page2.html" class="hover:underline">Todos los productos</a></li>
                     <li><a href="https://screenshot-to-site-831.lovable.app/kits" target="_blank" class="hover:underline">Kits & rutinas</a></li>
                     <li><a href="https://screenshot-to-site-831.lovable.app/nosotros" target="_blank" class="hover:underline">Quiénes somos</a></li>
                 </ul>
@@ -848,6 +845,11 @@
         // Inicialización
         window.onload = function() {
             updateShippingTotals();
+
+            // Sincronizar contador de bolsa desde localStorage si existe
+            const savedCount = localStorage.getItem('jove_cart_count') || '1';
+            const cartBadge = document.getElementById('cart-badge-count');
+            if(cartBadge) cartBadge.innerText = savedCount;
         };
     </script>
 </body>
